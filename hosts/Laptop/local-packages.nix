@@ -15,6 +15,7 @@
     rustc
     rust-analyzer
     rustfmt
+    clippy
     zig
     zls
     fzf
