@@ -32,10 +32,29 @@ in
         $env.CARAPACE_MATCH = "1" # case insensitive
       '';
 
+      # Keybindings
+      # NOTE: Avoid using 'setting.keybinds'
+      # as it will override the default ones
+      extraConfig = /* nu */ ''
+        $env.config.keybindings ++= [
+            # Reloads the shell 
+            { 
+              name: reload_config
+              modifier: none
+              keycode: f5
+              mode: [emacs vi_normal vi_insert]
+              event: {
+                send: executehostcommand,
+                cmd: $"clear;source '($nu.config-path)';print 'Config reloaded.\n'"
+              }
+            }
+          ]
+      '';
+
       # specific aliases for nushell
       shellAliases = {
         fg = "job unfreeze";
-        "job-killall" = "do { job list | each { |j| job kill $j.id } }";
+        "job killall" = "do { job list | each { |j| job kill $j.id } }";
         cal = "cal --week-start mo";
 
         # used to create nix SRI hashes for resources
@@ -73,24 +92,6 @@ in
           videos = "${config.home.homeDirectory}/Videos";
           memes = "${config.home.homeDirectory}/Videos/memes";
         };
-
-        keybindings = [
-          {
-            # Reloads the shell
-            name = "reload_config";
-            modifier = "none";
-            keycode = "f5";
-            mode = [
-              "emacs"
-              "vi_normal"
-              "vi_insert"
-            ];
-            event = {
-              send = "executehostcommand";
-              cmd = "clear; source $nu.config-path; print 'Config reloaded'";
-            };
-          }
-        ];
       };
     };
   };
