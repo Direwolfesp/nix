@@ -32,6 +32,11 @@ let
       file = ./scripts/volume.nu;
     })
 
+    (writeNuScript {
+      name = "fx";
+      file = ./scripts/fx.nu;
+    })
+
     (writeBashScript {
       name = "hyprfreeze";
       file = ./scripts/hyprfreeze.sh;

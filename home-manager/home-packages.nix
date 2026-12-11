@@ -22,6 +22,7 @@
     libqalculate
     zellij
     lazygit
+    autojump
 
     # GUI
     xournalpp

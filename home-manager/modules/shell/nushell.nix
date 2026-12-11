@@ -28,9 +28,31 @@ in
       settings = {
         completions.algorithm = "fuzzy";
         highlight_resolved_externals = true;
-        edit_mode = "vi";
         buffer_editor = lib.getExe editorPkg;
-        # TODO: continue with keybindings and menus
+        edit_mode = "vi";
+
+        abbreviations = {
+          videos = "${config.home.homeDirectory}/Videos";
+          memes = "${config.home.homeDirectory}/Videos/memes";
+        };
+
+        keybindings = [
+          {
+            # Reloads the shell
+            name = "reload_config";
+            modifier = "none";
+            keycode = "f5";
+            mode = [
+              "emacs"
+              "vi_normal"
+              "vi_insert"
+            ];
+            event = {
+              send = "executehostcommand";
+              cmd = "clear; source $nu.config-path; print 'Config reloaded'";
+            };
+          }
+        ];
       };
 
       # load home.sessionVariables into env.nu
