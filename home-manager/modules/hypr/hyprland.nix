@@ -102,16 +102,13 @@ in
 
         -- Electron
         hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
-
         -- GTK
         hl.env("GDK_SCALE", "1")
-
         -- Mozilla
         hl.env("MOZ_ENABLE_WAYLAND", "1")
-
         -- Cursor
+        hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
         hl.env("XCURSOR_SIZE", "24")
-
         -- AppImage
         hl.env("APPIMAGELAUNCHER_DISABLE", "1")
 
@@ -119,16 +116,15 @@ in
         hl.on("hyprland.start", function ()
           -- Load cliphist history
           hl.exec_cmd("wl-paste --watch cliphist store")
-          -- cursor
-          hl.exec_cmd("hyprctl setcursor breeze_cursors 24")
-          -- vicinae launcher
+          -- Vicinae launcher
           hl.exec_cmd("vicinae server")
           -- NOOP on Nixos
           hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-          -- enable plugins after restart
+          -- Enable plugins after restart
           hl.exec_cmd("hyprpm reload")
-          -- start jellyfin-mpv on background
-          -- hl.exec_cmd("jellyfin-mpv-shim --minimized")
+          -- Fixes cursor themes in gnome apps under hyprland
+          hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme '${config.home.pointerCursor.name}'")
+          hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size ${lib.toString config.home.pointerCursor.size}")
         end)
 
         -------------- Binds --------------

@@ -16,6 +16,7 @@ in
   config = lib.mkIf cfg.enable {
     gtk = {
       enable = true;
+      colorScheme = "dark";
     };
   };
 }
