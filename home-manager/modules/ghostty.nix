@@ -23,7 +23,7 @@ in
         background-opacity = 0.9;
         confirm-close-surface = "false";
         custom-shader-animation = "always";
-        font-size = 14;
+        font-size = 13.5;
         foreground = "ffffff";
         gtk-single-instance = "false";
         gtk-tabs-location = "hidden";

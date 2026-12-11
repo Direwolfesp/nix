@@ -9,7 +9,6 @@
     ./hyprland.nix
     ./dunst.nix
     ./polkit.nix
-    ./hypridle.nix
     ./scripts.nix
   ];
 

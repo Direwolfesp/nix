@@ -28,6 +28,13 @@ in
         # default search engine
         search.default = "ddg";
 
+        extensions.packages = with inputs.firefox-addons.packages.${systemSettings.system}; [
+          bitwarden
+          ublock-origin
+          sponsorblock
+          darkreader
+        ];
+
         settings = {
           "browser.startup.homepage" = "https://dish.chiren.xyz";
 
@@ -82,12 +89,6 @@ in
           "signon.rememberSignons" = false;
         };
 
-        extensions.packages = with inputs.firefox-addons.packages.${systemSettings.system}; [
-          bitwarden
-          ublock-origin
-          sponsorblock
-          darkreader
-        ];
       };
     };
   };

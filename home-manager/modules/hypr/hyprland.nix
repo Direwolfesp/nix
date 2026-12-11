@@ -28,7 +28,6 @@ in
       hyprpicker
       hyprpaper
       hyprlock
-      hypridle
       hyprshot
       lua-language-server
       slurp
