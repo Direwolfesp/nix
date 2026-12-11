@@ -16,6 +16,8 @@ in
   config = lib.mkIf cfg.enable {
     programs.fzf = {
       enable = true;
+      # avoid conflicting with carapace external nushell completer
+      enableNushellIntegration = false;
     };
   };
 }

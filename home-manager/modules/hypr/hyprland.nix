@@ -63,7 +63,7 @@ in
         local browser = "${browser}"
         local filemanager = "dolphin"
         local terminal = "zellij terminal -c main"
-        local terminal_alt = "${terminal}"
+        local terminal_alt = "ghostty"
         local HOME = os.getenv("HOME")
         local XDG_CONFIG = os.getenv("XDG_CONFIG_HOME") or (HOME .. "/.config")
         local LAUNCHERS = {
@@ -139,8 +139,8 @@ in
         hl.bind(mainMod .. " + e",         hl.dsp.exec_cmd(filemanager))
         hl.bind(mainMod .. " + m",         hl.dsp.exec_cmd("jellyfin-mpv-shim --gui"))
         hl.bind(mainMod .. " + SHIFT + m", hl.dsp.exec_cmd("pear-desktop"))
-        hl.bind(mainMod .. " + d",         hl.dsp.exec_cmd("discord"))
-        hl.bind(mainMod .. " + SHIFT + e", hl.dsp.exec_cmd(terminal .. " -e yazi"))
+        hl.bind(mainMod .. " + d",         hl.dsp.exec_cmd("discord-phoenix"))
+        hl.bind(mainMod .. " + SHIFT + e", hl.dsp.exec_cmd(terminal_alt .. " -e yazi"))
         hl.bind(mainMod .. " + c",         hl.dsp.exec_cmd("zeditor"))
         hl.bind(mainMod .. " + CTRL + e",  hl.dsp.exec_cmd(LAUNCHERS.vicinae.emoji))
         hl.bind(mainMod .. " + o",         hl.dsp.exec_cmd(LAUNCHERS.vicinae.calculator))

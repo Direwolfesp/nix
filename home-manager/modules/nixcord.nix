@@ -21,11 +21,22 @@ in
       enable = true;
 
       # Choose one mod for Discord.
-      # discord.vencord.enable = true;
-      discord.equicord.enable = true;
+      discord.vencord.enable = false;
+      discord.equicord.enable = false;
 
       # Also install Vesktop. Disable discord.enable to use Vesktop alone.
-      # vesktop.enable = true;
+      vesktop.enable = false;
+
+      discord.enable = false;
+
+      discord.phoenix = {
+        enable = true;
+        sunbird = {
+          # Use sunbird for plugins
+          # enable = true;
+          # plugins.myPlugin = ./my_plugin.js;
+        };
+      };
 
       config = {
         useQuickCss = true;
