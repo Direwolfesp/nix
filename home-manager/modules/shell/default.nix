@@ -5,8 +5,6 @@
   ...
 }:
 {
-  # NOTE: Modules enabled here will be themed by stylix if possible.
-  #
   # Modules related to the shell,
   # they are highly integrated with nushell.
   imports = [

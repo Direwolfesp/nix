@@ -1,8 +1,9 @@
 {
-  input,
+  inputs,
   lib,
   config,
   pkgs,
+  systemSettings,
   userSettings,
   ...
 }:
@@ -16,5 +17,9 @@ in
   programs.hyprland = lib.mkIf cfg.enable {
     enable = true;
     xwayland.enable = true;
+    # set the flake package
+    package = inputs.hyprland.packages.${systemSettings.system}.hyprland;
+    # make sure to also set the portal package, so that they are in sync
+    portalPackage = inputs.hyprland.packages.${systemSettings.system}.xdg-desktop-portal-hyprland;
   };
 }

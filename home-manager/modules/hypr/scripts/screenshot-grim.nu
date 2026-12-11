@@ -1,5 +1,3 @@
-#!/usr/bin/env nu
-
 def main [
   --edit(-e) # Uses satty to edit the screenshot
 ] {

@@ -1,5 +1,3 @@
-#!/usr/bin/env nu
-
 # Usage example:
 # bind = CTRL SHIFT, u, exec, $SCRIPTS/volume.nu --mode up 20 # +20% volume for focused window
 # bind = CTRL SHIFT, d, exec, $SCRIPTS/volume.nu --mode down 20 # -20% volume for focused window

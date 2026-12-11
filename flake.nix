@@ -2,37 +2,27 @@
   description = "Nixos configuration";
 
   inputs = {
-    # NixOS official package source
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable"; # i want to try unstable
 
-    # Home-manager oficial repo
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Stylix
-    stylix = {
-      url = "github:nix-community/stylix/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Nixcord
     nixcord = {
       url = "github:kaylorben/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Firefox extensions
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Binary ninja
-    binaryninja = {
-      url = "github:jchv/nix-binary-ninja";
-      inputs.nixpkgs.follows = "nixpkgs";
+    hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
+    hyprcapture = {
+      url = "github:gfhdhytghd/HyprCapture";
+      inputs.hyprland.follows = "hyprland";
     };
   };
 
@@ -40,8 +30,6 @@
     {
       nixpkgs,
       home-manager,
-      stylix,
-      binaryninja,
       ...
     }@inputs:
     let
@@ -66,6 +54,7 @@
         editor = "helix"; # Default editor, same name as in nixpkgs
         term = "ghostty"; # Default terminal, same name as in nixpkgs
         web_browser = "firefox"; # Default browser, same name as in nixpkgs
+        web_browser_desktop = "firefox.desktop";
 
         # Looks
         theme = "uwunicorn"; # Same name as in ./themes/
@@ -80,8 +69,6 @@
 
         modules = [
           ./hosts/${systemSettings.host}/configuration.nix
-          stylix.nixosModules.stylix
-          binaryninja.nixosModules.binaryninja
           home-manager.nixosModules.home-manager
           {
             home-manager.backupFileExtension = "backup";
@@ -95,8 +82,8 @@
           }
         ];
 
+        # pass config variables
         specialArgs = {
-          # pass config variables
           inherit systemSettings;
           inherit userSettings;
           inherit inputs;

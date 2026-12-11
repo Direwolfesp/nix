@@ -14,7 +14,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    stylix.targets.ghostty.enable = false;
     programs.ghostty = {
       enable = true;
       settings = {

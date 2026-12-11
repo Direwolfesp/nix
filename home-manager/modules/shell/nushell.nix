@@ -21,8 +21,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    stylix.targets.nushell.enable = false;
-
     programs.nushell = {
       enable = true;
 
@@ -34,6 +32,9 @@ in
         buffer_editor = lib.getExe editorPkg;
         # TODO: continue with keybindings and menus
       };
+
+      # load home.sessionVariables into env.nu
+      loadSessionVariables = true;
 
       # specific aliases for nushell
       shellAliases = {
@@ -49,16 +50,16 @@ in
 
         # Man page fuzzy picker
         m = ''
-         do {
-          let input = man -k . | decode | lines | input list --fuzzy
-          if ($input | is-empty) {
-            return
+           do {
+            let input = man -k . | decode | lines | input list --fuzzy
+            if ($input | is-empty) {
+              return
+            }
+            let out = $input | split row ' '
+            let name = $out.0
+            let num = $out.1 | str substring 1..(-2)
+            man $num $name | bat -l man -p --theme gruvbox-dark
           }
-          let out = $input | split row ' '
-          let name = $out.0
-          let num = $out.1 | str substring 1..(-2)
-          man $num $name | bat -l man -p --theme gruvbox-dark
-        }
         '';
       };
     };

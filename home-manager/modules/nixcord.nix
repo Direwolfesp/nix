@@ -18,19 +18,19 @@ in
   #-------------------------------------------------#
   config = lib.mkIf cfg.enable {
     programs.nixcord = {
-      # enables discord with vencord
       enable = true;
 
-      discord = {
-        # oneof {“stable”, “ptb”, “canary”, “development”}
-        branch = "stable";
-      };
+      # Choose one mod for Discord.
+      # discord.vencord.enable = true;
+      discord.equicord.enable = true;
+
+      # Also install Vesktop. Disable discord.enable to use Vesktop alone.
+      # vesktop.enable = true;
 
       config = {
-        # use out quickCSS
         useQuickCss = true;
 
-        # or use an online theme (for now, let stylix handle it)
+        # or use an online theme
         themeLinks = [
           "https://refact0r.github.io/midnight-discord/build/midnight.css"
         ];
@@ -40,7 +40,6 @@ in
           fakeNitro.enable = true;
           biggerStreamPreview.enable = true;
           webKeybinds.enable = true;
-          youtubeAdblock.enable = true;
           quickReply.enable = true;
           volumeBooster.enable = true;
         };

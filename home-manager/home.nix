@@ -43,7 +43,8 @@
       {
         EDITOR = lib.getExe editorPkg;
         VISUAL = lib.getExe editorPkg;
-        TERMINAL = lib.getExe pkgs.ghostty;
+        TERMINAL = lib.getExe pkgs.${userSettings.term};
+        BROWSER = lib.getExe pkgs.${userSettings.web_browser};
         NIXOS_OZONE_WL = "1"; # Enables wayland support in nixpkgs
       };
   };

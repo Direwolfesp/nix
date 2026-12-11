@@ -90,10 +90,5 @@ in
         ];
       };
     };
-
-    # Tell styilx to theme those profiles
-    stylix.targets.firefox.profileNames = [
-      "dire"
-    ];
   };
 }

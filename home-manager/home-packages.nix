@@ -11,7 +11,7 @@
     bat
     ouch
     ripgrep
-    nvtopPackages.amd
+    nvtop
     btop
     tokei
     tealdeer
@@ -28,7 +28,7 @@
     pear-desktop
     zed-editor
     smile
-    libreoffice-qt6-fresh
+    libreoffice-qt
     jellyfin-desktop
 
     # audio

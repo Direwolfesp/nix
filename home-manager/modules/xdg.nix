@@ -3,83 +3,71 @@
   lib,
   config,
   pkgs,
+  userSettings,
   ...
 }:
+
 let
   cfg = config.modules.xdg;
 
-  # Default apps .desktop (user packages are in /etc/profiles/per-user/<user>/share/applications)
-  # TODO: synchronize it with userSettings
-  browser = "firefox.desktop";
-  editor = "Helix.desktop";
-  video = "mpv.desktop";
-  graphic = "sioyek.desktop";
+  # Desktop entry identifiers.
+  desktopApps = {
+    browser = userSettings.web_browser_desktop;
+    video = "mpv.desktop";
+    pdf = "sioyek.desktop";
+  };
 
-  # for XDG_DIRS
-  homeDir = config.home.homeDirectory;
 in
 {
-  options = {
-    modules.xdg.enable = lib.mkEnableOption "xdg";
-  };
+  options.modules.xdg.enable = lib.mkEnableOption "xdg";
 
   config = lib.mkIf cfg.enable {
     xdg = {
       enable = true;
 
-      # XDG data directories
-      cacheHome = "${homeDir}/.cache";
-      configHome = "${homeDir}/.config";
-      dataHome = "${homeDir}/.local/share";
-      stateHome = "${homeDir}/.local/state";
-
       # XDG user directories
       userDirs = {
-        desktop = "${homeDir}/Desktop";
-        documents = "${homeDir}/Documents";
-        download = "${homeDir}/Downloads";
-        music = "${homeDir}/Music";
-        pictures = "${homeDir}/Pictures";
-        publicShare = "${homeDir}/Public";
-        templates = "${homeDir}/Templates";
-        videos = "${homeDir}/Videos";
-        projects = "${homeDir}/Projects";
+        enable = true;
+        createDirectories = true;
+        setSessionVariables = true;
+
+        desktop = "${config.home.homeDirectory}/Desktop";
+        documents = "${config.home.homeDirectory}/Documents";
+        download = "${config.home.homeDirectory}/Downloads";
+        music = "${config.home.homeDirectory}/Music";
+        pictures = "${config.home.homeDirectory}/Pictures";
+        publicShare = "${config.home.homeDirectory}/Public";
+        templates = "${config.home.homeDirectory}/Templates";
+        videos = "${config.home.homeDirectory}/Videos";
+        projects = "${config.home.homeDirectory}/Projects";
       };
 
-      # xdg desktop portal
+      # Allow screensharing in hyprland
       portal = {
         enable = true;
-        extraPortals = with pkgs; [ xdg-desktop-portal-hyprland ];
+        extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
       };
 
-      # manages mimeapps.list
+      # MIME associations
       mimeApps = {
         enable = true;
 
         defaultApplications = {
-          # web
-          "text/html" = browser;
-          "x-scheme-handler/http" = browser;
-          "x-scheme-handler/https" = browser;
-          "x-scheme-handler/about" = browser;
-          "x-scheme-handler/unknown" = browser;
+          # Browser
+          "text/html" = [ desktopApps.browser ];
+          "application/xhtml+xml" = [ desktopApps.browser ];
+          "x-scheme-handler/http" = [ desktopApps.browser ];
+          "x-scheme-handler/https" = [ desktopApps.browser ];
 
-          # text
-          "application/json" = editor;
-          "application/schema+json" = editor;
-          "application/toml" = editor;
-          "application/vnd.apple.keynote" = editor;
-          "application/x-bittorrent" = editor;
+          # Video
+          "video/mp4" = [ desktopApps.video ];
+          "video/x-matroska" = [ desktopApps.video ];
+          "video/webm" = [ desktopApps.video ];
+          "video/quicktime" = [ desktopApps.video ];
+          "image/gif" = [ desktopApps.video ];
 
-          # video
-          "video/mp4" = video;
-          "video/x-matroska" = video;
-          "image/gif" = video;
-
-          # images
-          "application/pdf" = graphic;
-          "image/jpeg" = graphic;
-          "image/png" = graphic;
+          # PDF
+          "application/pdf" = [ desktopApps.pdf ];
         };
       };
     };

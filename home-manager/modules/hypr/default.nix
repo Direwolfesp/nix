@@ -10,6 +10,7 @@
     ./dunst.nix
     ./polkit.nix
     ./hypridle.nix
+    ./scripts.nix
   ];
 
   # NOTE: here you can enable/disable each module independently

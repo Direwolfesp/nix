@@ -4,9 +4,6 @@
   userSettings,
   ...
 }:
-let
-  useStylix = true;
-in
 {
   imports = [
     ./firefox.nix
@@ -19,10 +16,8 @@ in
     ./mpv.nix
     ./nixcord.nix
     ./qt.nix
-    ./rofi # loads => ./rofi/default.nix
     ./shell # loads => ./shell/default.nix
     ./sioyek.nix
-    ./waybar # loads => ./waybar/default.nix
     ./xdg.nix
     ./fastfetch_images.nix
   ];
@@ -44,8 +39,6 @@ in
   config.modules.xdg.enable = true;
 
   # WM and theming related
-  config.modules.qt.enable = false;
-  config.modules.gtk.enable = !useStylix;
-  config.modules.waybar.enable = false;
-  config.modules.rofi.enable = true;
+  config.modules.qt.enable = true;
+  config.modules.gtk.enable = true;
 }
