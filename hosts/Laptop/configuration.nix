@@ -28,7 +28,7 @@
   services.xserver = {
     enable = true; # Enable the X11 windowing system.
     displayManager.lightdm.enable = true;
-    desktopManager.xfce.enable = true; # Enable the XFCE Desktop Environment.
+    desktopManager.xfce.enable = false; # Enable the XFCE Desktop Environment.
 
     # keymap
     xkb = {
