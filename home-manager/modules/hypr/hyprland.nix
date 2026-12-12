@@ -62,7 +62,7 @@ in
         local mainMod = "SUPER"
         local browser = "${browser}"
         local filemanager = "dolphin"
-        local terminal = "zellij terminal --create main"
+        local terminal = "zellij terminal --create master"
         local terminal_alt = "${terminal}"
         local HOME = os.getenv("HOME")
         local XDG_CONFIG = os.getenv("XDG_CONFIG_HOME") or (HOME .. "/.config")
