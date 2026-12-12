@@ -42,6 +42,12 @@
   # designed to take care of the user’s security credentials,
   # such as user names and passwords.
   services.gnome.gnome-keyring.enable = true;
+  # Unlock the keyring automatically after login in lightdm.
+  security.pam.services.lightdm.enableGnomeKeyring = true;
+
+  # Dbus daemon that allows changing system behaviour based upon
+  # user-selected power profiles.
+  services.power-profiles-daemon.enable = true;
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
