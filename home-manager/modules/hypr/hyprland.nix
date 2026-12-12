@@ -62,8 +62,8 @@ in
         local mainMod = "SUPER"
         local browser = "${browser}"
         local filemanager = "dolphin"
-        local terminal = "zellij terminal -c main"
-        local terminal_alt = "ghostty"
+        local terminal = "zellij terminal --create main"
+        local terminal_alt = "${terminal}"
         local HOME = os.getenv("HOME")
         local XDG_CONFIG = os.getenv("XDG_CONFIG_HOME") or (HOME .. "/.config")
         local LAUNCHERS = {
@@ -113,15 +113,13 @@ in
         hl.env("APPIMAGELAUNCHER_DISABLE", "1")
 
         -------------- Autostart --------------
-        hl.on("hyprland.start", function ()
+        hl.on("hyprland.start", function()
           -- Load cliphist history
           hl.exec_cmd("wl-paste --watch cliphist store")
           -- Vicinae launcher
           hl.exec_cmd("vicinae server")
           -- NOOP on Nixos
           hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-          -- Enable plugins after restart
-          hl.exec_cmd("hyprpm reload")
           -- Fixes cursor themes in gnome apps under hyprland
           hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme '${config.home.pointerCursor.name}'")
           hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size ${lib.toString config.home.pointerCursor.size}")
