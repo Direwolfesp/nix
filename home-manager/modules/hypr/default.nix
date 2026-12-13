@@ -9,7 +9,6 @@
     ./hyprland.nix
     ./dunst.nix
     ./polkit.nix
-    ./scripts.nix
   ];
 
   # NOTE: here you can enable/disable each module independently

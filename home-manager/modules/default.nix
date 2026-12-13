@@ -20,6 +20,7 @@
     ./sioyek.nix
     ./xdg.nix
     ./fastfetch_images.nix
+    ./scripts.nix
   ];
 
   # NOTE: here we can enable/disable each application

@@ -33,32 +33,32 @@ let
   scripts = [
     (writeNuScript {
       name = "screenshot-grim";
-      file = ./scripts/screenshot-grim.nu;
+      file = ../scripts/screenshot-grim.nu;
     })
 
     (writeNuScript {
       name = "toggle-microphone";
-      file = ./scripts/toggle-microphone.nu;
+      file = ../scripts/toggle-microphone.nu;
     })
 
     (writeNuScript {
       name = "volume";
-      file = ./scripts/volume.nu;
+      file = ../scripts/volume.nu;
     })
 
     (writeNuScript {
       name = "fx";
-      file = ./scripts/fx.nu;
+      file = ../scripts/fx.nu;
     })
 
     (writeNuScript {
       name = "get_nix_derivations_output";
-      file = ./scripts/get_nix_derivations_output.nu;
+      file = ../scripts/get_nix_derivations_output.nu;
     })
 
     (writeShellApp {
       name = "hyprfreeze";
-      file = ./scripts/hyprfreeze.sh;
+      file = ../scripts/hyprfreeze.sh;
       bashOptions = [ ]; # disable bash options
       excludeShellChecks = [
         "SC2009"
