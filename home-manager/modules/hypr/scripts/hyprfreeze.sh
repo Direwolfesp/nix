@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-
 function printHelp() {
 	cat <<EOF
 Usage: hyprfreeze (-a | -p <pid> | -n <name> | -r) [options]

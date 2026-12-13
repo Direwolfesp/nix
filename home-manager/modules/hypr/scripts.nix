@@ -12,11 +12,25 @@ let
     { name, file }:
     pkgs.writers.writeNuBin name (builtins.readFile file);
 
-  writeBashScript =
-    { name, file }:
-    pkgs.writers.writeBashBin name (builtins.readFile file);
+  writeShellApp =
+    {
+      name, # mandatory
+      file, # mandatory
+      runtimeInputs ? [ ],
+      bashOptions ? null,
+      excludeShellChecks ? [ ],
+    }:
+    pkgs.writeShellApplication {
+      inherit
+        name
+        runtimeInputs
+        bashOptions
+        excludeShellChecks
+        ;
+      text = (builtins.readFile file);
+    };
 
-  scriptsPkgs = [
+  scripts = [
     (writeNuScript {
       name = "screenshot-grim";
       file = ./scripts/screenshot-grim.nu;
@@ -37,14 +51,32 @@ let
       file = ./scripts/fx.nu;
     })
 
-    (writeBashScript {
+    (writeShellApp {
       name = "hyprfreeze";
       file = ./scripts/hyprfreeze.sh;
+      bashOptions = [ ]; # disable bash options
+      excludeShellChecks = [
+        "SC2009"
+        "SC2086"
+        "SC2046"
+      ];
+      runtimeInputs = with pkgs; [
+        psmisc
+        gnugrep
+        procps
+        jq
+        sysvtools
+        gawk
+        systemd
+        ncurses
+        libnotify
+        util-linux
+      ];
     })
   ];
 in
 {
   config = lib.mkIf cfg.enable {
-    home.packages = scriptsPkgs;
+    home.packages = scripts;
   };
 }
