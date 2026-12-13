@@ -51,6 +51,11 @@ let
       file = ./scripts/fx.nu;
     })
 
+    (writeNuScript {
+      name = "get_nix_derivations_output";
+      file = ./scripts/get_nix_derivations_output.nu;
+    })
+
     (writeShellApp {
       name = "hyprfreeze";
       file = ./scripts/hyprfreeze.sh;
