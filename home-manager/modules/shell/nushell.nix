@@ -30,6 +30,8 @@ in
       extraEnv = /* nu */ ''
         $env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense' # optional    
         $env.CARAPACE_MATCH = "1" # case insensitive
+        # Tell man to use bat as pager for coloring and theming.
+        $env.MANPAGER = 'nu --no-config-file --no-std-lib --stdin -c "ansi strip | bat -p -l man --theme gruvbox-dark"'
       '';
 
       # Keybindings
