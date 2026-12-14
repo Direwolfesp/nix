@@ -48,8 +48,9 @@
   # designed to take care of the user’s security credentials,
   # such as user names and passwords.
   services.gnome.gnome-keyring.enable = true;
+
   # Unlock the keyring automatically after login in DM.
-  security.pam.services.dux-greeter.enableGnomeKeyring = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
 
   # Dbus daemon that allows changing system behaviour based upon
   # user-selected power profiles.
