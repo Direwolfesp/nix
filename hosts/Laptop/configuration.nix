@@ -27,7 +27,7 @@
   # X11
   services.xserver = {
     enable = true; # Enable the X11 windowing system.
-    displayManager.lightdm.enable = true;
+    # displayManager.lightdm.enable = true;
     desktopManager.xfce.enable = false; # Enable the XFCE Desktop Environment.
 
     # keymap
@@ -38,12 +38,18 @@
     };
   };
 
+  # Set-up Dux-Greeter as Display Manager
+  services.displayManager.dux-greeter = {
+    enable = true;
+    compositor.name = "hyprland";
+  };
+
   # Whether to enable GNOME Keyring daemon, a service
   # designed to take care of the user’s security credentials,
   # such as user names and passwords.
   services.gnome.gnome-keyring.enable = true;
-  # Unlock the keyring automatically after login in lightdm.
-  security.pam.services.lightdm.enableGnomeKeyring = true;
+  # Unlock the keyring automatically after login in DM.
+  security.pam.services.dux-greeter.enableGnomeKeyring = true;
 
   # Dbus daemon that allows changing system behaviour based upon
   # user-selected power profiles.
