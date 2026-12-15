@@ -41,7 +41,10 @@
   # Set-up Dux-Greeter as Display Manager
   services.displayManager.dux-greeter = {
     enable = true;
+    # Required.
     compositor.name = "hyprland";
+    # Sync your user's Dux Modular Shell theme with the greeter.
+    configHome = "/home/${userSettings.username}";
   };
 
   # Whether to enable GNOME Keyring daemon, a service
