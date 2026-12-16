@@ -197,10 +197,12 @@ in
         hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize a window with the mouse" })
 
         -- Actions
-        hl.bind(mainMod .. " + SHIFT + R",     hl.dsp.exec_cmd("hyprctl reload"),                         { description = "reload the config" })
-        hl.bind("CTRL + SHIFT + u",            hl.dsp.exec_cmd("volume --mode up 20"),                    { description = "+20% volume for focused window" })
-        hl.bind("CTRL + SHIFT + d",            hl.dsp.exec_cmd("volume --mode down 20"),                  { description = "-20% volume for focused window" })
-        hl.bind("CTRL + SHIFT + m",            hl.dsp.exec_cmd("volume --mode togglemute"),               { description = "mute focused window" })
+        hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"),           { description = "reload the config" })
+        hl.bind("CTRL + SHIFT + u",        hl.dsp.exec_cmd("volume --mode up 20"),      { description = "+20% volume for focused window" })
+        hl.bind("CTRL + SHIFT + d",        hl.dsp.exec_cmd("volume --mode down 20"),    { description = "-20% volume for focused window" })
+        hl.bind("CTRL + SHIFT + m",        hl.dsp.exec_cmd("volume --mode togglemute"), { description = "mute focused window" })
+        hl.bind("SUPER + SHIFT + v",       hl.dsp.exec_cmd("dl-clip --temp"),           { description = "Download clipboard url to temp location" })
+        hl.bind("SUPER + CTRL + v",        hl.dsp.exec_cmd("dl-clip --perm"),           { description = "Download clipboard url to perm location" })
 
         -- hyprcapture screenshots
         hl.bind("SHIFT + PRINT", function() hl.plugin.hyprcapture.open_editor() end)

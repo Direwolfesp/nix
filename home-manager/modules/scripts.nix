@@ -56,6 +56,12 @@ let
       file = ../scripts/get_nix_derivations_output.nu;
     })
 
+    # FIXME: declare dependencies 'yt-dlp' and 'libnotify' in a pure way
+    (writeNuScript {
+      name = "dl-clip";
+      file = ../scripts/dl-clip.nu;
+    })
+
     (writeShellApp {
       name = "hyprfreeze";
       file = ../scripts/hyprfreeze.sh;

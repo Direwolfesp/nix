@@ -23,6 +23,7 @@
     zellij
     lazygit
     autojump
+    yt-dlp
 
     # GUI
     xournalpp
