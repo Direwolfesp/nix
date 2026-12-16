@@ -68,5 +68,6 @@ def main [
   } 
 
   let final_path = ($res.stdout | str replace "DOWNLOAD_COMPLETE|" "")
-  notify info "Download complete" $"saved to '($final_path | str trim)'"
+  $"file://($final_path)" | wl-copy --type "text/uri-list"
+  notify info "Video copied to clipboard" $"video saved to '($final_path | str trim)'"
 }
